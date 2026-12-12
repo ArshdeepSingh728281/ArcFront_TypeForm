@@ -7,6 +7,7 @@ import { QuestionList } from "./components/builder/QuestionList";
 import { Canvas } from "./components/builder/Canvas";
 import { QuestionSettings } from "./components/builder/QuestionSettings";
 import { Dialog } from "./components/dialogs/Dialog";
+import { LoadingSkeleton } from "./components/LoadingSkeleton";
 import { Workspace } from "./components/Workspace";
 import { RespondentFlow } from "./components/respondent/RespondentFlow";
 
@@ -27,7 +28,7 @@ export default function Page() {
   if (publicForm) return <RespondentFlow form={publicForm} />;
   if (modal === "Preview" && form)
     return <RespondentFlow form={form} close={() => showDialog("")} />;
-  if (builder.loading) return <main className="flow">Loading workspace…</main>;
+  if (builder.loading) return <LoadingSkeleton />;
   return (
     <>
       {!form ? (

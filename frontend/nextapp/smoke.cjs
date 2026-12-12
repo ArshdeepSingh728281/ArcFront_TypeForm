@@ -34,7 +34,23 @@ const server = spawn(
       .get(home, { maxRetries: 2 })
       .catch(() => p.waitForTimeout(1500));
     await p.emulateMedia({ colorScheme: "dark" });
+    let release;
+    const waiting = new Promise((resolve) => {
+      release = resolve;
+    });
+    await p.route(
+      "**/api/forms",
+      async (route) => {
+        await waiting;
+        await route.continue();
+      },
+      { times: 1 },
+    );
     await p.goto(home);
+    await p.locator(".loadingWorkspace .hero").waitFor();
+    assert.equal(await p.locator(".loadingWorkspace .entry").count(), 3);
+    release();
+    await p.locator(".loadingShell").waitFor({ state: "detached" });
     assert.equal(await p.locator("html").getAttribute("data-mode"), "light");
     await btn("Switch to dark mode").click();
     await p.reload();

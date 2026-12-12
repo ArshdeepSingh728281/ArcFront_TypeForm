@@ -13,7 +13,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           dangerouslySetInnerHTML={{
             __html: `
           (function () {
-            if (new URLSearchParams(location.search).has("f")) return;
+            const params = new URLSearchParams(location.search);
+            if (params.has("f") || params.has("edit")) {
+              document.documentElement.dataset.formLoading = "true";
+            }
+            if (params.has("f")) return;
             let mode;
             try { mode = localStorage.getItem("arcform-mode"); } catch {}
             document.documentElement.dataset.mode = mode === "dark" ? "dark" : "light";
