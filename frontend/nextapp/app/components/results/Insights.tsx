@@ -17,7 +17,7 @@ export function useInsights() {
     const request = ++version.current;
     setState({});
     try {
-      const { summary } = await formsApi.summarize(analyticsReport(rows));
+      const { summary } = await formsApi.summarize(analyticsReport(rows ,"general"));
       if (request === version.current) setState({ summary });
     } catch (cause) {
       if (request !== version.current) return;
