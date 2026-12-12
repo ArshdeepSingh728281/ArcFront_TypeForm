@@ -89,18 +89,35 @@ export function answerRate(rows: ResponseRow[]) {
 // Construct an allowlisted report. Never serialize response rows or comment text.
 export type Purpose = "business" | "feedback" | "registration" | "general";
 
-export function detectPurpose(title:string, rows:ResponseRow[]):Purpose {
-  function classify(value:string):Purpose {
-    if(/feedback|satisfaction|review|recommend us|how would you rate|could we improve|nps|csat/i.test(value)) return "feedback";
-    if(/registration|sign[ -]?up|register|rsvp|ticket booking|choose a session|guests are joining/i.test(value))return "registration";
-    if(/business|market research|pricing|purchase|willing to pay|budget|subscribe|renew|buy|sales|product fit|customer discovery|churn/i.test(value))return "business";
+export function detectPurpose(title: string, rows: ResponseRow[]): Purpose {
+  function classify(value: string): Purpose {
+    if (
+      /feedback|satisfaction|review|recommend us|how would you rate|could we improve|nps|csat/i.test(
+        value,
+      )
+    )
+      return "feedback";
+    if (
+      /registration|sign[ -]?up|register|rsvp|ticket booking|choose a session|guests are joining/i.test(
+        value,
+      )
+    )
+      return "registration";
+    if (
+      /business|market research|pricing|purchase|willing to pay|budget|subscribe|renew|buy|sales|product fit|customer discovery|churn/i.test(
+        value,
+      )
+    )
+      return "business";
     return "general";
   }
-  const byTitle=classify(title);
-  return byTitle!=="general"?byTitle:classify(rows[0]?.questions.map(q=>q.title).join(" ")??"");
+  const byTitle = classify(title);
+  return byTitle !== "general"
+    ? byTitle
+    : classify(rows[0]?.questions.map((q) => q.title).join(" ") ?? "");
 }
 
-export function analyticsReport(rows: ResponseRow[], purpose:Purpose) {
+export function analyticsReport(rows: ResponseRow[], purpose: Purpose) {
   return {
     purpose,
     submissions: rows.length,

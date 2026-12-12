@@ -6,7 +6,13 @@ import { downloadCsv } from "./downloadCsv";
 import { ResponseTable, ResponseDetails } from "./ResponseTable";
 import { ResponseSummary } from "./ResponseSummary";
 import { Analytics } from "./Analytics";
-import { answerRate, countryName, dayStart, submitted } from "./metrics";
+import {
+  answerRate,
+  countryName,
+  dayStart,
+  submitted,
+  detectPurpose,
+} from "./metrics";
 import { Insights, useInsights } from "./Insights";
 
 const tabs = ["Responses", "Analytics", "Questions"] as const;
@@ -114,7 +120,9 @@ export default function Results({ form }: { form: Form }) {
           disabled={!filtered.length}
           aria-expanded={Boolean(insights.state)}
           onClick={() =>
-            insights.state ? insights.close() : insights.generate(filtered)
+            insights.state
+              ? insights.close()
+              : insights.generate(filtered, detectPurpose(form.title, filtered))
           }
         >
           <Sparkles />
@@ -193,7 +201,8 @@ export default function Results({ form }: { form: Form }) {
                   state={insights.state}
                   rows={filtered}
                   close={insights.close}
-                  retry={() => insights.generate(filtered)}
+                  purpose={insights.purpose}
+                  generate={(mode) => insights.generate(filtered, mode)}
                 />
               )}
               {tab === "Responses" && (

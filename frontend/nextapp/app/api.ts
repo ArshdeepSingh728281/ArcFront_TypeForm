@@ -1,6 +1,15 @@
 import type { Form, SaveAction, ResponseRow, Answers } from "./model";
 import type { AnalyticsReport } from "./components/results/metrics";
 
+function apiOrigin() {
+  if (["localhost", "127.0.0.1"].includes(location.hostname)) {
+    return ["3000", "4000"].includes(location.port)
+      ? "http://localhost:8000"
+      : "";
+  }
+  return "https://backend-ten-pi-45.vercel.app";
+}
+
 type Version = Pick<Form, "rev" | "published">;
 type CreatedForm = Version & Pick<Form, "id" | "count">;
 export type Definition = Pick<Form, "title" | "questions" | "theme" | "ending">;
@@ -19,14 +28,11 @@ async function request<T>(
   method = "GET",
   body?: unknown,
 ): Promise<T> {
-  const response = await fetch(
-    (location.port === "4000" ? "http://localhost:8000" : "https://backend-ten-pi-45.vercel.app") + "/api/" + path,
-    {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    },
-  );
+  const response = await fetch(apiOrigin() + "/api/" + path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
   const data = await response.json();
   if (response.status === 429) {
     const wait = Number(response.headers.get("Retry-After"));

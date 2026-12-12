@@ -5,12 +5,12 @@ from unittest.mock import AsyncMock, patch
 import httpx
 from fastapi import HTTPException, Request
 
-from backend.routes.ai import FormPrompt, generate
-from backend.schemas import Form, Question
-from backend.services.ai import parse_proposal
-from backend.services.insights import AnalyticsReport, summarize
+from routes.ai import FormPrompt, generate
+from schemas import Form, Question
+from services.ai import parse_proposal
+from services.insights import AnalyticsReport, summarize
 from pydantic import ValidationError
-from backend.services.ai_limits import AILimiter
+from services.ai_limits import AILimiter
 
 
 class ProposalTests(unittest.TestCase):
@@ -38,7 +38,7 @@ class ProposalTests(unittest.TestCase):
 
 
 class GenerationTests(unittest.IsolatedAsyncioTestCase):
-    @patch("backend.services.insights.complete", new_callable=AsyncMock)
+    @patch("services.insights.complete", new_callable=AsyncMock)
     async def test_summary_accepts_aggregates_only(self, complete):
         question = {"title": "Comments?", "type": "Long text", "answered": 3, "skipped": 1}
         report = AnalyticsReport(submissions=4, questions=[question])
@@ -52,9 +52,9 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(ValidationError):
                 AnalyticsReport(submissions=4, questions=[{**question, **extra}])
 
-    @patch("backend.routes.ai.limiter", new_callable=AILimiter)
-    @patch("backend.routes.ai.generate_form", new_callable=AsyncMock)
-    @patch("backend.services.ai_limits.monotonic")
+    @patch("routes.ai.limiter", new_callable=AILimiter)
+    @patch("routes.ai.generate_form", new_callable=AsyncMock)
+    @patch("services.ai_limits.monotonic")
     async def test_shared_creation_and_edit_budget(self, clock, provider, limiter):
         clock.return_value = 100
         client = Request({"type": "http", "client": ("first", 1)})
@@ -89,7 +89,7 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(blocked.exception.status_code, 429)
 
     @patch.dict("os.environ", NVIDIA_API_KEY="test-key")
-    @patch("backend.services.ai.httpx.AsyncClient.post", new_callable=AsyncMock)
+    @patch("services.ai.httpx.AsyncClient.post", new_callable=AsyncMock)
     async def test_excludes_responses(self, post):
         original = {"title": "Poll", "questions": [
             {"type": "Rating", "title": "Rate it", "id": "q1"}

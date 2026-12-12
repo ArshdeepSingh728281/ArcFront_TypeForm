@@ -7,9 +7,9 @@ const fs = require("node:fs"),
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "forms-"));
 const server = spawn(
   process.env.PYTHON || "python",
-  ["-m", "uvicorn", "backend.main:app", "--port", "8798"],
+  ["-m", "uvicorn", "main:app", "--port", "8798"],
   {
-    cwd: "../..",
+    cwd: "../../backend",
     env: {
       ...process.env,
       DB_PROVIDER: "sqlite",
@@ -153,10 +153,15 @@ const server = spawn(
     assert.equal(await p.locator(".summaryBody li").count(), 1);
     await p.getByText("Collect more responses.").waitFor();
     assert.deepEqual(Object.keys(summaryInput).sort(), [
+      "purpose",
       "questions",
       "submissions",
     ]);
     assert.equal(summaryInput.submissions, 1);
+    await p.getByLabel("Analysis type").selectOption("registration");
+    await p.getByText("Registration breakdown").waitFor();
+    assert.equal(summaryInput.purpose, "registration");
+    assert.equal(await p.locator(".summaryAudience").count(), 0);
     assert.equal(
       JSON.stringify(summaryInput).includes("test@example.com"),
       false,

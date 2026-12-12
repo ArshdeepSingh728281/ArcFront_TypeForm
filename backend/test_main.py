@@ -8,18 +8,18 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select
 from fastapi.testclient import TestClient
 
-from backend.main import app
-from backend.init_d1 import initialize, upgrade_context
+from main import app
+from init_d1 import initialize, upgrade_context
 
 from fastapi import HTTPException, Request
 
-from backend.database.connection import create_sqlite_engine, initialize_sqlite
-from backend.database.models import FormRecord
-from backend.database.d1 import D1
-from backend.database import repository
-from backend.routes.forms import create_form, delete_form, results, save_form
-from backend.routes.public import get_public_form, submit
-from backend.schemas import Form, Submission
+from database.connection import create_sqlite_engine, initialize_sqlite
+from database.models import FormRecord
+from database.d1 import D1
+from database import repository
+from routes.forms import create_form, delete_form, results, save_form
+from routes.public import get_public_form, submit
+from schemas import Form, Submission
 
 
 class StorageTests(unittest.TestCase):
@@ -147,7 +147,7 @@ class D1Tests(unittest.TestCase):
         "CLOUDFLARE_D1_DATABASE_ID": "b" * 36,
         "CLOUDFLARE_API_TOKEN": "test-only",
     })
-    @patch("backend.database.d1.httpx.Client")
+    @patch("database.d1.httpx.Client")
     def test_d1_submission(self, client_factory):
         # Exercise FastAPI and the D1 transport without sending network requests.
         post = client_factory.return_value.post

@@ -13,7 +13,7 @@ Set-Location frontend/nextapp
 npm.cmd ci --legacy-peer-deps
 npm.cmd run build
 Set-Location ../..
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --port 8000
+.\.venv\Scripts\python.exe -m uvicorn main:app --app-dir backend --port 8000
 ```
 
 Open [the workspace](http://localhost:8000), [the sample editor](http://localhost:8000/?edit=feedback) or [the sample survey](http://localhost:8000/?f=feedback). The first startup creates two published forms and five fictional submissions. Deleting all forms leaves the workspace empty on subsequent starts.
@@ -38,7 +38,7 @@ Open **Results** and click a response ID for the original questions, answers, su
 
 **Answer rate** divides answered questions by the number of questions shown across submitted forms. It does not measure abandoned visits. **Questions** includes skipped counts, option percentages among those who answered, and averages for ratings and numbers.
 
-**AI summary** generates a short overview, key findings and a suggested next step for the filtered results. Audience highlights are calculated locally. Changing filters clears the summary.
+**AI summary** detects business, feedback and registration forms using the title and questions. Use the selector to change the analysis. Business comparisons use two consecutive groups of 5 to 50 answers each. Work groups with at least three answers include operating system counts. Feedback topics use local keyword matching and count comments mentioning a topic, regardless of sentiment. Audience highlights are calculated locally. Changing filters clears the summary.
 
 New submissions store broad device, OS and browser labels inferred from request headers. They can be inaccurate. The analytics table does not store IP addresses or raw user agents. Older responses have no device information. Country is unknown on localhost. For an origin accessible only through a trusted Cloudflare proxy that supplies CF-IPCountry, set `TRUST_CLOUDFLARE=1` in the server environment and restart. Using D1 alone does not provide geolocation.
 
@@ -54,7 +54,7 @@ SQLAlchemy 2 maps five tables to Python classes. Local SQLite uses a session per
 
 For an already initialized D1 database, install the backend requirements and build the frontend. If `backend/.env` does not exist, copy `backend/.env.example` to `backend/.env` and fill in the credentials. Keep this file private. Python loads it automatically and gives existing process variables priority.
 
-Run `python -m uvicorn backend.main:app --reload` from the project root. Restart after editing the environment file. Alternatively, `python -m backend.start_d1` prompts for missing credentials. The server runs at http://127.0.0.1:8000.
+Run `python -m uvicorn main:app --app-dir backend --reload` from the project root. Restart after editing the environment file. Alternatively, `python -m backend.start_d1` prompts for missing credentials. The server runs at http://127.0.0.1:8000.
 
 For hosted use, set these environment variables on the Python service only. Store the token using the host's secret manager.
 
@@ -138,7 +138,7 @@ See [interactive API docs](http://localhost:8000/docs) for request schemas.
 
 ## Verification
 
-Run `python -m unittest backend.test_main backend.test_ai` at the repository root for in-memory database and mocked AI tests. With the Python environment active, Chrome installed and the static export built, run these commands from frontend/nextapp.
+Run `python -m unittest discover -s backend` at the repository root for in-memory database and mocked AI tests. With the Python environment active, Chrome installed and the static export built, run these commands from frontend/nextapp.
 
 ```sh
 npx eslint app
