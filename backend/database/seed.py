@@ -2,7 +2,8 @@
 
 from sqlalchemy.orm import Session
 
-from ..schemas import Form, Question
+# from ..schemas import Form, Question
+from schemas import Form, Question
 from .models import Answer, FormRecord, FormVersion, SubmissionRecord
 
 

@@ -4,7 +4,8 @@ import re
 
 from fastapi import HTTPException
 
-from ..schemas import Form, Question
+# from ..schemas import Form, Question
+from schemas import Form, Question
 
 
 def validate_publication(form: Form):

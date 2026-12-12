@@ -3,10 +3,15 @@
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from ..schemas import Form
-from ..services.ai import generate_form
-from ..services.ai_limits import AILimiter
-from ..services.insights import AnalyticsReport, summarize
+# from ..schemas import Form
+# from ..services.ai import generate_form
+# from ..services.ai_limits import AILimiter
+# from ..services.insights import AnalyticsReport, summarize
+
+from schemas import Form
+from services.ai import generate_form
+from services.ai_limits import AILimiter
+from services.insights import AnalyticsReport, summarize
 
 router = APIRouter(prefix="/api/ai", tags=["AI"])
 limiter = AILimiter()

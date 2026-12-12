@@ -4,10 +4,16 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from ..database import repository
-from ..database.connection import Database, database
-from ..schemas import Form, SaveAction
-from ..services.validation import validate_publication
+# from ..database import repository
+# from ..database.connection import Database, database
+# from ..schemas import Form, SaveAction
+# from ..services.validation import validate_publication
+
+
+from database import repository
+from database.connection import Database, database
+from schemas import Form, SaveAction
+from services.validation import validate_publication
 
 router = APIRouter(prefix="/api/forms", tags=["Forms"])
 

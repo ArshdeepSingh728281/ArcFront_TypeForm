@@ -2,11 +2,18 @@
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from ..database import repository
-from ..database.connection import Database, database
-from ..schemas import Form, Submission
-from ..services.validation import validate_answers
-from ..services.attribution import submission_context
+# from ..database import repository
+# from ..database.connection import Database, database
+# from ..schemas import Form, Submission
+# from ..services.validation import validate_answers
+# from ..services.attribution import submission_context
+
+
+from database import repository
+from database.connection import Database, database
+from schemas import Form, Submission
+from services.validation import validate_answers
+from services.attribution import submission_context
 
 router = APIRouter(prefix="/api/public", tags=["Respondents"])
 

@@ -8,7 +8,8 @@ import httpx
 from fastapi import HTTPException
 from pydantic import ValidationError
 
-from ..schemas import Form
+# from ..schemas import Form
+from schemas import Form
 from .validation import validate_publication
 
 ENDPOINT = "https://integrate.api.nvidia.com/v1/chat/completions"

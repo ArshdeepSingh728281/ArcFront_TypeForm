@@ -6,7 +6,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .database.connection import lifespan
+# from .database.connection import lifespan
+from database.connection import lifespan
 from .routes import ai, forms, public
 
 app = FastAPI(title="Arcform API", lifespan=lifespan)
