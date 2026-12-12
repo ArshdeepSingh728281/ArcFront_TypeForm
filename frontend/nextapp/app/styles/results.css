@@ -1,0 +1,409 @@
+.dialog.Results {
+  width: min(1120px, 100%);
+  height: min(850px, 92dvh);
+  padding: 26px 30px;
+}
+.Results .heading {
+  margin-bottom: 14px;
+}
+.Results h2 {
+  min-width: 0;
+  gap: 14px;
+}
+.resultTitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: #716e77;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding-left: 14px;
+  border-left: 1px solid #ddd;
+}
+.resultToolbar,
+.resultsFilters,
+.resultTabs,
+.metricPanel h3,
+.deviceLabel,
+.barLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.resultToolbar {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+.resultTabs {
+  margin-right: auto;
+  background: #f4f4f6;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 3px;
+}
+.resultTabs button {
+  color: #625f68;
+  padding: 9px 14px;
+}
+.resultTabs [aria-pressed="true"] {
+  box-shadow: 0 1px 4px #0002;
+  background: white;
+  color: #211e25;
+}
+.insightButton {
+  background: #ede7ff;
+  color: #5429b4;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+.insightButton:hover {
+  background: #e1d5ff;
+}
+.resultsFilters {
+  justify-content: space-between;
+  margin: 18px 0;
+}
+.resultsFilters label {
+  position: relative;
+  width: min(345px, 100%);
+}
+.resultsFilters svg {
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  color: var(--muted);
+}
+.resultsFilters input,
+.resultsFilters select {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  height: 40px;
+  background: white;
+  font-size: 14px;
+  padding: 0 12px;
+  width: auto;
+}
+.resultsFilters input {
+  margin: 0;
+  width: 100%;
+  padding-left: 36px;
+}
+.resultsFilters input:focus {
+  outline: 2px solid #7763bb;
+  box-shadow: none;
+}
+.kpis,
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.kpis > div {
+  font-size: 13px;
+  color: #585662;
+  border-radius: 12px;
+  background: #f5f5f7;
+  padding: 16px 18px;
+}
+.kpis > div:first-child {
+  background: #f0ebff;
+  color: #6741ab;
+}
+.kpis strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 27px;
+  letter-spacing: -0.8px;
+  color: #232127;
+}
+.Results .table {
+  border: 1px solid #e7e6ea;
+  border-radius: 12px;
+  max-height: 49vh;
+}
+.Results table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.Results td,
+.Results th {
+  padding: 14px;
+  border: 0;
+  border-bottom: 1px solid #eeedf0;
+  max-width: 230px;
+}
+.Results th {
+  font-size: 13px;
+  color: #625f68;
+  position: sticky;
+  top: 0;
+  background: #f8f8fa;
+  z-index: 1;
+  cursor: auto;
+}
+.Results tr:last-child td {
+  border-bottom: none;
+}
+.Results tbody tr:hover {
+  background: #f9f7ff;
+}
+.Results td:first-child,
+.Results th:first-child {
+  position: sticky;
+  left: 0;
+  box-shadow: 1px 0 #eeedf0;
+}
+.Results td:first-child {
+  background: white;
+}
+.Results th:first-child {
+  z-index: 2;
+}
+.Results small,
+.resultNote {
+  display: block;
+  color: #787680;
+  line-height: 1.55;
+  font-size: 12px;
+}
+.resultNote {
+  margin-top: 14px;
+}
+.responseId {
+  color: #5e3ca8;
+  background: #f2edff;
+  font-weight: 600;
+}
+.metricsGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+}
+.metricPanel,
+.insightPanel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.metricPanel h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.metricPanel small + h3,
+.metricPanel details {
+  margin-top: 14px;
+}
+.metricPanel summary {
+  cursor: pointer;
+  color: #5a389c;
+}
+.resultBars {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  max-height: 300px;
+  overflow: auto;
+}
+.barLabel {
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.barLabel b {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.barTrack {
+  height: 8px;
+  background: #f1eff6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.barTrack > div {
+  background: #9476da;
+  height: 100%;
+  border-radius: 10px;
+}
+.dailyChart {
+  height: 120px;
+  margin: 34px 0 26px;
+  display: flex;
+  gap: clamp(2px, 0.55vw, 9px);
+  align-items: end;
+  border-bottom: 1px solid #dedce3;
+}
+.dayBucket {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: end;
+  height: 100%;
+}
+.dayBucket > div {
+  width: 100%;
+  background: #edeaf2;
+  position: relative;
+  border-radius: 6px 6px 0 0;
+}
+.dayBucket .filled {
+  background: #9774ec;
+}
+.dayBucket .filled:hover {
+  background: #6a4eb8;
+}
+.dayBucket b,
+.dayBucket small {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+}
+.dayBucket b {
+  top: -20px;
+}
+.dayBucket small {
+  bottom: -25px;
+}
+.dayBucket:first-child small {
+  left: 0;
+  transform: none;
+}
+.dayBucket:last-child small {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.detailPanel {
+  margin-top: 18px;
+}
+.detailAnswer {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.detailAnswer p {
+  margin-bottom: 0;
+}
+.insightPanel {
+  background: linear-gradient(110deg, #f4f0ff, #f6f8ff);
+  border-color: #e5dbff;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.insightPanel .row {
+  color: #57369a;
+  font-size: 16px;
+}
+.insightPanel .row button {
+  margin-left: auto;
+}
+.summaryBody {
+  color: #322b43;
+  max-width: 100%;
+}
+.summaryBody > p {
+  font-size: 16px;
+  max-width: 76ch;
+  margin: 10px 0 16px;
+}
+.summaryBody h3 {
+  font-size: 14px;
+  margin: 16px 0 8px;
+}
+.summaryBody ul {
+  padding-left: 21px;
+  margin: 0;
+  max-width: 84ch;
+}
+.summaryBody li {
+  padding: 2px 0 3px 4px;
+}
+.summaryBody li::marker {
+  color: #8453cf;
+}
+.summaryAudience {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.summaryAudience > div {
+  background: #ffffffcc;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.summaryAudience span {
+  display: block;
+  color: #6f6780;
+  font-size: 12px;
+}
+.summaryAudience b {
+  display: block;
+  font-size: 15px;
+}
+.nextStep {
+  margin-top: 18px;
+  border-top: 1px solid #ded6f3;
+  padding-top: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.nextStep svg {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.nextStep strong,
+.nextStep svg {
+  color: #5a35a5;
+}
+@media (max-width: 700px) {
+  .summaryAudience {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .dialog.Results {
+    padding: 14px;
+  }
+  .resultTabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .resultTabs button {
+    padding: 8px 4px;
+    font-size: 13px;
+    flex: 1;
+  }
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .kpis > div,
+  .metricPanel,
+  .insightPanel {
+    padding: 12px;
+  }
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+  .resultsFilters {
+    flex-wrap: wrap;
+  }
+  .resultsFilters label,
+  .resultsFilters select {
+    width: 100%;
+  }
+  .resultToolbar {
+    gap: 6px;
+  }
+  .Results td,
+  .Results th {
+    padding: 10px;
+  }
+  .dayBucket b {
+    font-size: 10px;
+  }
+}

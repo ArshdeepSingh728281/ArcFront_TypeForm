@@ -1,0 +1,177 @@
+﻿const { chromium } = require("playwright"),
+  { spawn } = require("node:child_process"),
+  assert = require("node:assert/strict");
+const fs = require("node:fs"),
+  os = require("node:os"),
+  path = require("node:path");
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), "forms-"));
+const server = spawn(
+  process.env.PYTHON || "python",
+  ["-m", "uvicorn", "backend.main:app", "--port", "8798"],
+  {
+    cwd: "../..",
+    env: {
+      ...process.env,
+      DB_PROVIDER: "sqlite",
+      DB_PATH: path.join(temp, "test.db"),
+    },
+    stdio: "inherit",
+  },
+);
+(async () => {
+  let b;
+  try {
+    b = await chromium.launch({ channel: "chrome" });
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+    p.setDefaultTimeout(4000);
+    p.on("response", async (r) => {
+      if (r.status() >= 400) console.log(r.url(), r.status());
+    });
+    p.on("pageerror", console.error);
+    const btn = (name) => p.getByRole("button", { name, exact: true });
+    const home = "http://127.0.0.1:8798/";
+    await p.request
+      .get(home, { maxRetries: 2 })
+      .catch(() => p.waitForTimeout(1500));
+    await p.goto(home);
+    await p.locator(".Workspace").waitFor();
+    await p.locator("html.lenis").waitFor();
+    await p.setViewportSize({ width: 1200, height: 460 });
+    await p.mouse.move(50, 320);
+    await p.mouse.wheel(0, 180);
+    await p.waitForFunction(() => window.scrollY > 100);
+    await p.mouse.wheel(0, -240);
+    await p.waitForFunction(() => window.scrollY === 0);
+    await p.setViewportSize({ width: 1440, height: 900 });
+    assert.equal(p.url(), home);
+    await p.route("**/api/ai/generate", (route) =>
+      route.fulfill({
+        status: 429,
+        headers: { "Retry-After": "2" },
+        json: { detail: "AI request limit reached." },
+      }),
+    );
+    await p.locator(".assistant textarea").fill("Sample survey");
+    await btn("Generate").click();
+    await btn("Retry in 2s").waitFor();
+    assert.equal(await p.locator(".generate").isDisabled(), true);
+    await btn("Generate").waitFor();
+    assert.equal(await btn("Generate").isEnabled(), true);
+    assert.equal(await p.locator(".entry").count(), 2);
+    const search = p.getByRole("searchbox");
+    await search.fill("WORKSHOP");
+    assert.equal(await p.locator(".entry").count(), 1);
+    await search.fill("no such title");
+    await btn("Clear search").click();
+    assert.equal(await p.locator(".entry").count(), 2);
+    const deleteButton = p.locator(".entry [title='Delete form']").last();
+    const popup = p.getByRole("dialog", { name: "Delete form?" });
+    await deleteButton.click();
+    await popup.waitFor();
+    assert.match(await popup.innerText(), /Workshop registration/);
+    await p.keyboard.press("Escape");
+    await popup.waitFor({ state: "hidden" });
+    assert.equal(await p.locator(".entry").count(), 2);
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await p.locator("html.lenis").waitFor({ state: "detached" });
+    await deleteButton.click();
+    await popup.waitFor();
+    assert.equal(await popup.evaluate((el) => el.style.transform), "");
+    await popup.getByRole("button", { name: "Delete form" }).click();
+    await popup.waitFor({ state: "hidden" });
+    assert.equal(await p.locator(".entry").count(), 1);
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await p.getByRole("link", { name: /Product feedback/ }).click();
+    await p.locator(".paper").waitFor();
+    await p.waitForTimeout(400);
+    await p.screenshot({ path: "desktop.png" });
+    await p.locator(".item").nth(1).dragTo(p.locator(".item").nth(2));
+    assert.match(await p.locator(".item").nth(2).innerText(), /rate/);
+    await p.locator("[title=Workspace]").click();
+    await p.locator(".Workspace").waitFor();
+    assert.equal(p.url(), home);
+    await p.getByTitle("Duplicate form").click();
+    const copy = p.getByRole("link", { name: /Product feedback copy/ });
+    await copy.waitFor();
+    assert.equal(p.url(), home);
+    assert.match(await copy.innerText(), /Draft\s+0 responses/);
+    await p.reload();
+    await copy.waitFor();
+    assert.equal(await p.locator(".entry").count(), 2);
+    await btn("New form").click();
+    await p.getByPlaceholder("New form title").fill("Test");
+    await btn("Create form").click();
+    await p.locator(".Workspace").waitFor({ state: "hidden" });
+    await p.getByLabel("Question title").fill("Your name?");
+    await p.getByRole("switch").click();
+    await btn("Add content").click();
+    await btn("Email").click();
+    await p.getByLabel("Question title").fill("Your email?");
+    await btn("Publish").click();
+    const link = await p.locator(".Share input").inputValue();
+    await p.goto(link);
+    await p.setViewportSize({ width: 390, height: 844 });
+    await btn("OK").click();
+    await p.locator("p[role=alert]").waitFor();
+    await p.locator("input").fill("Test");
+    await p.keyboard.press("Enter");
+    await p.getByPlaceholder("name@example.com").fill("bad");
+    await btn("Submit").click();
+    await p.locator("p[role=alert]").waitFor();
+    await p.locator("input").fill("test@example.com");
+    await btn("Submit").click();
+    await p.getByText("Thanks for your feedback!").waitFor();
+    await p.goto(home + "?edit=" + link.split("=")[1]);
+    await btn("Results").click();
+    await p.getByText("test@example.com").waitFor();
+    await p.locator(".responseId").click();
+    await p.getByText(/Form revision/).waitFor();
+    await btn("Back to responses").click();
+    await btn("Analytics").click();
+    await p.locator(".dailyChart").waitFor();
+    await p
+      .getByRole("dialog", { name: "Results" })
+      .getByRole("button", { name: "Questions" })
+      .click();
+    await p.locator(".metricPanel").first().waitFor();
+    let summaryInput;
+    await p.route("**/api/ai/summary", (route) => {
+      summaryInput = route.request().postDataJSON();
+      return route.fulfill({
+        json: {
+          summary: {
+            overview: "A single submission was received.",
+            findings: ["Both questions were answered."],
+            next_step: "Collect more responses.",
+          },
+        },
+      });
+    });
+    await btn("AI summary").click();
+    await p.getByText("A single submission was received.").waitFor();
+    assert.equal(await p.locator(".summaryAudience > div").count(), 4);
+    assert.equal(await p.locator(".summaryBody li").count(), 1);
+    await p.getByText("Collect more responses.").waitFor();
+    assert.deepEqual(Object.keys(summaryInput).sort(), [
+      "questions",
+      "submissions",
+    ]);
+    assert.equal(summaryInput.submissions, 1);
+    assert.equal(
+      JSON.stringify(summaryInput).includes("test@example.com"),
+      false,
+    );
+    await p.getByLabel("Search responses").fill("Test");
+    await p.locator(".insightPanel").waitFor({ state: "hidden" });
+    await p.goto(home + "?f=feedback");
+    await p.locator(".choice").first().waitFor();
+    await p.waitForTimeout(600);
+    await p.screenshot({ path: "mobile.png" });
+    await p.keyboard.press("a");
+    await p.locator(".stars").waitFor();
+    console.log("Passed");
+  } finally {
+    await b?.close();
+    server.kill();
+  }
+})();

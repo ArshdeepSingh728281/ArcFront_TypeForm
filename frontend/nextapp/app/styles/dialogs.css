@@ -1,0 +1,153 @@
+.dialog,
+.proposal ol {
+  overscroll-behavior: contain;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.shade,
+.flow {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shade {
+  background: #15151b55;
+  z-index: 4;
+  padding: 14px;
+}
+.dialog {
+  background: white;
+  width: min(520px, 100%);
+  padding: 26px;
+  border-radius: 16px;
+  max-height: 90dvh;
+  overflow: auto;
+  box-shadow: 0 12px 60px #0002;
+}
+.deleteForm {
+  border: none;
+  color: inherit;
+  width: min(420px, 92vw);
+}
+.deleteForm::backdrop {
+  background: #15151b55;
+}
+.deleteIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #ffeded;
+  color: #b42331;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.deleteForm .row {
+  justify-content: flex-end;
+}
+.deleteForm button {
+  padding: 10px 16px;
+}
+.deleteForm .danger {
+  background: #b42331;
+  color: white;
+}
+.deleteForm .danger:hover {
+  background: #971625;
+}
+.deleteForm [role="alert"] {
+  color: #b42331;
+  margin-left: 0;
+}
+.heading,
+form,
+.dialog p,
+.dialog input {
+  margin-bottom: 20px;
+}
+.dialog input {
+  border: 1px solid #ddd;
+  padding: 11px;
+  width: 100%;
+  border-radius: 7px;
+}
+form input {
+  margin: 0 !important;
+}
+form button {
+  flex: none;
+}
+.dialog p {
+  line-height: 1.6;
+  margin-top: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.grid button,
+.entry,
+.theme {
+  border: 1px solid var(--line);
+  padding: 13px;
+  justify-content: start;
+  border-radius: 8px;
+}
+.entry,
+.theme {
+  margin: 10px 0;
+  width: 100%;
+}
+.theme {
+  color: var(--accent);
+}
+.Results {
+  width: min(980px, 100%);
+}
+.Results section,
+.table {
+  margin-top: 18px;
+  overflow: auto;
+}
+.stat {
+  background: linear-gradient(#dfedff, #dfedff) no-repeat;
+  padding: 10px;
+  margin: 6px 0;
+  display: flex;
+  justify-content: space-between;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+td,
+th {
+  border: 1px solid #eee;
+  text-align: left;
+  max-width: 210px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 10px;
+}
+th,
+tr:hover {
+  background: #f6f6f6;
+}
+tr {
+  cursor: pointer;
+}
+[role="status"] {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  border-radius: 10px;
+}

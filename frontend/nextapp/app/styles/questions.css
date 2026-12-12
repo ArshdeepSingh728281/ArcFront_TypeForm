@@ -1,0 +1,154 @@
+[data-theme] {
+  --accent: #315fce;
+  --ink: #202126;
+  background: white;
+  color: var(--ink);
+}
+[data-theme="Forest"] {
+  background: #eef8f1;
+  --accent: #19684f;
+  --ink: #15382c;
+}
+[data-theme="Plum"] {
+  background: #faf2ff;
+  --accent: #76379e;
+  --ink: #492459;
+}
+article {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: auto;
+  gap: 4%;
+  padding: 45px 7% 45px 12%;
+}
+.copy {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.num {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 0.38em;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  color: var(--accent);
+  font-size: 16px;
+}
+.art {
+  width: 42%;
+  aspect-ratio: 1;
+  background: url(/bloom.svg) center/contain no-repeat;
+}
+.illustrated {
+  padding-right: 4%;
+}
+.prompt,
+h1,
+.ending {
+  font-size: clamp(23px, 3.45cqw, 34px);
+  letter-spacing: -0.035em;
+  line-height: 1.26;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.prompt {
+  align-items: start;
+  gap: 1px;
+}
+.prompt textarea {
+  width: auto;
+  max-width: 100%;
+  letter-spacing: inherit;
+}
+.prompt sup {
+  font-size: 0.7em;
+}
+.help {
+  margin-top: 12px;
+  font-size: 17px;
+  color: inherit;
+  opacity: 0.68;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.answer {
+  margin-top: 30px;
+  color: var(--accent);
+}
+.choiceRow {
+  margin-bottom: 10px;
+}
+.choice {
+  border: 1px solid color-mix(in srgb, currentColor 68%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  padding: 8px 11px 8px 8px;
+  border-radius: 7px;
+  gap: 11px;
+  min-height: 44px;
+  width: 100%;
+  max-width: 360px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.choice:hover,
+.selected {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.selected {
+  box-shadow: inset 0 0 0 1px;
+}
+.choice input {
+  flex: 1;
+}
+.choice svg {
+  margin-left: auto;
+}
+kbd {
+  border: 1px solid;
+  border-radius: 4px;
+  min-width: 23px;
+  text-align: center;
+  font: 13px/22px Arial;
+  background: white;
+}
+.choiceRow button {
+  opacity: 0;
+  padding: 3px;
+  margin-right: -24px;
+}
+.choiceRow:hover button,
+.choiceRow:focus-within button {
+  opacity: 1;
+}
+.link {
+  padding: 7px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.answer > input,
+.answer > textarea,
+select {
+  font-size: 23px;
+  width: 100%;
+  border-bottom: 1px solid;
+  padding: 10px 0;
+}
+.answer ::placeholder {
+  color: inherit;
+  opacity: 0.55;
+}
+.stars button {
+  flex-direction: column;
+  padding: 3px;
+}
+.ending {
+  margin: auto;
+  text-align: center;
+  width: 80%;
+}

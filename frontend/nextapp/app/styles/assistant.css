@@ -1,0 +1,238 @@
+.workspaceHeader > svg {
+  margin: 0 13px;
+  color: #8b8990;
+}
+.workspaceName {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.Workspace main {
+  padding-top: 38px;
+}
+.hero {
+  padding: 42px 8% 34px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 2% 95%, #c4dafa, transparent 53%),
+    radial-gradient(ellipse at 96% 10%, #ffe3ce, transparent 50%),
+    linear-gradient(125deg, #e7dfff, #f7e7fa 60%, #eddffc);
+}
+.hero h1 {
+  text-align: center;
+  letter-spacing: -1.3px;
+  margin-bottom: 24px;
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.14;
+}
+.promptBox {
+  border-radius: 18px;
+  background: white;
+  padding: 18px 18px 14px;
+  box-shadow:
+    0 6px 18px #55407810,
+    0 2px 4px #46325709;
+  border: 1px solid #e8e4ec;
+}
+.promptBox:focus-within {
+  outline: 2px solid #9271da;
+}
+.promptBox textarea {
+  field-sizing: fixed;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 64px;
+  box-shadow: none;
+  resize: vertical;
+}
+.promptActions,
+.promptActions span,
+.examples,
+.libraryBar,
+.searchForms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.promptActions {
+  justify-content: space-between;
+}
+.promptActions span {
+  color: #7251af;
+  font-size: 13px;
+  font-weight: 600;
+}
+.generate {
+  background: #292531;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.generate:hover:not(:disabled) {
+  background: #50388e;
+}
+.generate:disabled {
+  opacity: 1;
+  background: #efebf5;
+  color: #716780;
+}
+.examples {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.examples button {
+  border-radius: 30px;
+  background: #ffffff99;
+  font-size: 13px;
+  padding: 9px 14px;
+  border: 1px solid #ffffffbb;
+}
+.examples button:hover {
+  background: white;
+}
+.libraryBar {
+  margin: 38px 0 16px;
+  gap: 12px;
+}
+.libraryBar h2 {
+  margin: 0 auto 0 0;
+  font-size: 20px;
+}
+.libraryBar .dark {
+  height: 39px;
+}
+.searchForms {
+  position: relative;
+  color: #737079;
+}
+.searchForms svg {
+  position: absolute;
+  left: 11px;
+}
+.searchForms input {
+  padding: 10px 10px 10px 35px;
+  width: 200px;
+  height: 39px;
+}
+.aiEdit {
+  color: #6743b5;
+  white-space: nowrap;
+}
+.aiDialog {
+  width: min(620px, 100%);
+}
+.aiNote {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #737079;
+  margin-top: 12px;
+}
+.assistant [role="alert"] {
+  margin: 14px 0 0;
+  color: #a32539;
+}
+.proposal {
+  border: 1px solid #e4e0ec;
+  background: white;
+  margin-top: 20px;
+  border-radius: 14px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.proposal strong {
+  font-size: 18px;
+}
+.proposal small {
+  display: block;
+  color: #676473;
+  margin: 5px 0;
+  line-height: 1.4;
+}
+.proposal ol {
+  padding: 0;
+  list-style: none;
+  max-height: 34vh;
+  overflow: auto;
+}
+.proposal li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #eee;
+  align-items: start;
+  line-height: 1.45;
+}
+.proposal .row {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+.proposal .dark {
+  height: auto;
+}
+.spin {
+  animation: rotate 1s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 850px) {
+  nav {
+    gap: 6px;
+  }
+  .hero {
+    padding: 30px 5%;
+  }
+  .examples button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 600px) {
+  .Workspace main {
+    padding: 20px 4px;
+  }
+  .hero {
+    padding: 26px 12px 20px;
+    border-radius: 18px;
+  }
+  .libraryBar {
+    flex-wrap: wrap;
+    margin-top: 25px;
+  }
+  .searchForms {
+    order: 3;
+    width: 100%;
+  }
+  .searchForms input {
+    width: 100%;
+  }
+  .promptBox {
+    padding: 14px 12px;
+  }
+  .generate {
+    padding: 10px;
+  }
+  .promptActions span {
+    font-size: 12px;
+  }
+  .examples {
+    gap: 6px;
+  }
+  .examples svg {
+    display: none;
+  }
+  nav button {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+  .proposal {
+    padding: 14px;
+  }
+  .workspaceHeader .logo {
+    margin-right: 8px;
+  }
+}

@@ -1,0 +1,65 @@
+.flow {
+  overflow: auto;
+  align-items: safe center;
+  padding: 75px 0;
+  --side: 10%;
+}
+.slide {
+  width: min(1080px, 100%);
+}
+.flow article {
+  padding: 0 6% 0 var(--side);
+}
+.flow .copy {
+  max-width: 700px;
+}
+.flow .answer {
+  margin-top: 28px;
+}
+.proceed,
+[role="alert"] {
+  margin: 18px 0 0 var(--side);
+  gap: 12px;
+}
+.primary,
+footer button {
+  background: var(--accent);
+  color: white;
+}
+.primary {
+  font-weight: bold;
+  font-size: 18px;
+  padding: 12px 18px;
+}
+.primary:hover,
+footer button:hover {
+  background: var(--accent);
+  filter: brightness(1.15);
+}
+footer,
+.close {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  background: inherit;
+}
+.close {
+  top: 16px;
+  bottom: auto;
+  z-index: 2;
+}
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 5px;
+  background: #0001;
+  z-index: 3;
+}
+.progress div {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s;
+}
+.mobileOnly {
+  display: none;
+}
