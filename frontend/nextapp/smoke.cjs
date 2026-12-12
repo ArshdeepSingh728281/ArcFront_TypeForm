@@ -33,7 +33,12 @@ const server = spawn(
     await p.request
       .get(home, { maxRetries: 2 })
       .catch(() => p.waitForTimeout(1500));
+    await p.emulateMedia({ colorScheme: "light" });
     await p.goto(home);
+    await btn("Switch to dark mode").click();
+    await p.reload();
+    await btn("Switch to light mode").waitFor();
+    assert.equal(await p.locator("html").getAttribute("data-mode"), "dark");
     await p.locator(".Workspace").waitFor();
     await p.locator("html.lenis").waitFor();
     await p.setViewportSize({ width: 1200, height: 460 });
@@ -102,6 +107,8 @@ const server = spawn(
     await p.getByPlaceholder("New form title").fill("Test");
     await btn("Create form").click();
     await p.locator(".Workspace").waitFor({ state: "hidden" });
+    await btn("Switch to light mode").click();
+    await btn("Switch to dark mode").click();
     await btn("Design").click();
     await p.getByRole("button", { name: /Aurora/ }).click();
     await p.getByLabel("Font", { exact: true }).selectOption("Editorial");
@@ -115,6 +122,7 @@ const server = spawn(
     await btn("Publish").click();
     const link = await p.locator(".Share input").inputValue();
     await p.goto(link);
+    assert.equal(await p.locator("html").getAttribute("data-mode"), null);
     const style = await p
       .locator(".flow")
       .evaluate((el) => [

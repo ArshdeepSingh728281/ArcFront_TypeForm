@@ -1,3 +1,4 @@
+import { ModeToggle } from "./ModeToggle";
 import {
   Plus,
   PenLine,
@@ -32,6 +33,7 @@ export function Workspace({ builder }: { builder: Builder }) {
         Arcform
         <ChevronRight size={16} />
         <span className="workspaceName">My workspace</span>
+        <ModeToggle />
         <span className="avatar">A</span>
       </div>
       <main ref={workspaceRef}>

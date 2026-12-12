@@ -1,0 +1,236 @@
+﻿.modeToggle > span {
+  display: flex;
+}
+.modeToggle span span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.modeToggle .toLight,
+[data-mode="dark"] .toDark {
+  display: none;
+}
+[data-mode="dark"] .toLight {
+  display: flex;
+}
+.workspaceHeader .modeToggle {
+  margin-left: auto;
+}
+.workspaceHeader .avatar {
+  margin-left: 12px;
+}
+@media (max-width: 800px) {
+  header .actions {
+    gap: 3px;
+  }
+  header .actions .outline {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .workspaceName,
+  .workspaceHeader > svg {
+    display: none;
+  }
+  .actions .dark {
+    padding-inline: 8px;
+  }
+  header .crumb {
+    gap: 1px;
+  }
+}
+[data-mode="dark"] {
+  color-scheme: dark;
+  --page: #141419;
+  --panel: #1f1f26;
+  --raised: #2c2c36;
+  --text: #f3f2f7;
+  --purple: #ccb6ff;
+  background: var(--page);
+}
+[data-mode="dark"] body {
+  --line: #40404a;
+  --muted: #b6b6c4;
+  color: var(--text);
+}
+[data-mode="dark"] [data-theme] {
+  color-scheme: light;
+}
+[data-mode="dark"] :is(.Workspace, .canvas, .device, .resultTabs) {
+  background: var(--page);
+}
+[data-mode="dark"]
+  :is(
+    .workspaceHeader,
+    header,
+    aside,
+    .Workspace .entry,
+    .dialog,
+    .deleteForm,
+    .promptBox,
+    .proposal,
+    .outline,
+    .type,
+    .add,
+    .Workspace input,
+    .Results td:first-child,
+    .resultsFilters select,
+    .resultsFilters input,
+    .insightPanel select
+  ) {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--line);
+}
+[data-mode="dark"] .logo {
+  filter: invert(1);
+}
+[data-mode="dark"] .avatar {
+  color: #342951;
+}
+[data-mode="dark"] .hero {
+  background:
+    radial-gradient(ellipse at 2% 95%, #263f65, transparent 55%),
+    radial-gradient(ellipse at 96% 10%, #593443, transparent 54%),
+    linear-gradient(125deg, #352957, #292138);
+}
+[data-mode="dark"]
+  :is(
+    .examples button,
+    .smallAdd,
+    .item.current,
+    .on,
+    .Workspace h2 span,
+    .entry .draft,
+    .thumb button,
+    .resultTabs [aria-pressed="true"],
+    .kpis > div,
+    .Results th,
+    .barTrack,
+    .dayBucket > div,
+    .summaryAudience > div,
+    .summaryBody .signal
+  ) {
+  background: var(--raised);
+  color: var(--text);
+}
+[data-mode="dark"]
+  :is(
+    .Workspace .entry:hover,
+    .dialog input,
+    .options,
+    .proposal li,
+    .designControls select,
+    .colorField > div,
+    .Results .table,
+    .Results td,
+    .Results th,
+    .dailyChart,
+    .nextStep
+  ) {
+  border-color: var(--line);
+}
+[data-mode="dark"]
+  :is(.crumb input, nav .active, .kpis strong, .summaryBody, .resultTitle) {
+  color: var(--text);
+}
+[data-mode="dark"] nav .active {
+  border-color: var(--purple);
+}
+[data-mode="dark"]
+  :is(
+    .aiNote,
+    .proposal small,
+    .searchForms,
+    .bottom,
+    .resultTabs button:not([aria-pressed="true"]),
+    .Results small,
+    .resultNote,
+    .summaryAudience span
+  ) {
+  color: var(--muted);
+}
+[data-mode="dark"]
+  :is(
+    .promptActions span,
+    .aiEdit,
+    .metricPanel summary,
+    .insightPanel .row,
+    .nextStep strong,
+    .nextStep svg
+  ) {
+  color: var(--purple);
+}
+[data-mode="dark"] :is(.dark, .generate, .designActions button:last-child) {
+  background: #f3efff;
+  color: #211b30;
+}
+[data-mode="dark"] .generate:disabled {
+  background: #393642;
+  color: #bdb5ca;
+}
+[data-mode="dark"]
+  :is(
+    .dark:hover,
+    .generate:hover:not(:disabled),
+    .designActions button:last-child:hover
+  ) {
+  background: #d8c6ff;
+  color: #211b30;
+}
+[data-mode="dark"]
+  :is(
+    .modeToggle,
+    nav button,
+    .item,
+    .tools button,
+    .examples button,
+    .dialog .heading button,
+    .entry button,
+    .bar button,
+    .bottom button,
+    .grid button
+  ):hover {
+  background-color: #ffffff14;
+}
+[data-mode="dark"] .shade {
+  background: #050509a6;
+}
+[data-mode="dark"] .toggle {
+  background: #656574;
+}
+[data-mode="dark"] .toggle.yes {
+  background: #9360ed;
+}
+[data-mode="dark"]
+  :is(.red, .assistant [role="alert"], .deleteForm [role="alert"]) {
+  color: #ff939b;
+}
+[data-mode="dark"] .angle input {
+  accent-color: var(--purple);
+}
+[data-mode="dark"] .entry .live {
+  background: #133f35;
+  color: #8fe6c6;
+}
+[data-mode="dark"]
+  :is(.formIcon, .kpis > div:first-child, .responseId, .insightButton) {
+  background: #392e54;
+  color: var(--purple);
+}
+[data-mode="dark"] .Results tbody tr:hover {
+  background: #30293e;
+}
+[data-mode="dark"] .dayBucket .filled {
+  background: #a184ee;
+}
+[data-mode="dark"] .insightPanel {
+  background: linear-gradient(120deg, #302740, #222635);
+  border-color: #514368;
+}
+[data-mode="dark"] .stat {
+  background-image: linear-gradient(#344367, #344367);
+}

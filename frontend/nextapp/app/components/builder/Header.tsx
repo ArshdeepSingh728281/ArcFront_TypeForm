@@ -1,3 +1,4 @@
+import { ModeToggle } from "../ModeToggle";
 import { ChevronRight, Play, Check, Sparkles } from "lucide-react";
 import type { EditorProps } from "../../hooks/useBuilder";
 
@@ -47,6 +48,7 @@ export function Header({ builder, form }: EditorProps) {
             : "Publish"}
           {published === form.rev && status === "Saved" && <Check size={15} />}
         </button>
+        <ModeToggle />
         <span className="avatar">A</span>
       </div>
     </header>
