@@ -1,0 +1,14 @@
+*.db*
+*.sqlite*
+__pycache__/
+.venv/
+# Local environment files may contain Cloudflare credentials.
+.env*
+!backend/.env.example
+desktop.png
+mobile.png
+ai-home.png
+ai-mobile.png
+results-check.png
+analytics-check.png
+*.zip
