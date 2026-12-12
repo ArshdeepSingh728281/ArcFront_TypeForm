@@ -8,6 +8,7 @@ import {
   ArrowUp,
   ArrowDown,
 } from "lucide-react";
+import { themeStyle } from "../../themes";
 import type { EditorProps } from "../../hooks/useBuilder";
 import { useState } from "react";
 import { useEntrance } from "../../hooks/useEntrance";
@@ -66,7 +67,7 @@ export function Canvas({ builder, form }: EditorProps) {
       <div
         ref={paperRef}
         className={"paper " + (phone ? "phone" : "")}
-        data-theme={form.theme}
+        data-theme={form.theme} style={themeStyle(form.theme, form.design)}
       >
         {question ? (
           <QuestionCard

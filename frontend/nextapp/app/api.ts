@@ -12,7 +12,7 @@ function apiOrigin() {
 
 type Version = Pick<Form, "rev" | "published">;
 type CreatedForm = Version & Pick<Form, "id" | "count">;
-export type Definition = Pick<Form, "title" | "questions" | "theme" | "ending">;
+export type Definition = Pick<Form, "title" | "questions" | "theme" | "design" | "ending">;
 
 export class RateLimitError extends Error {
   constructor(

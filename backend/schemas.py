@@ -1,6 +1,6 @@
 """Request models shared by the API and database seed data."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
@@ -17,10 +17,24 @@ class Question(BaseModel):
     art: bool = False
 
 
+Color = Annotated[str, Field(pattern=r"^#[0-9a-fA-F]{6}$")]
+
+
+class Design(BaseModel):
+    background: Color
+    end: Color
+    ink: Color
+    accent: Color
+    gradient: bool
+    angle: int = Field(ge=0, le=360)
+    font: Literal["Classic", "Modern", "Editorial", "Literary", "Friendly", "Mono"]
+
+
 class Form(BaseModel):
     title: str = Field(max_length=120)
     questions: list[Question] = Field(max_length=100)
-    theme: Literal["Blue", "Forest", "Plum"] = "Blue"
+    design: Design | None = None
+    theme: Literal["Blue", "Forest", "Plum", "Sand", "Midnight", "Rose", "Lagoon", "Sunrise", "Aurora"] = "Blue"
     ending: str = Field(default="Thanks for your feedback!",max_length=500)
 
 

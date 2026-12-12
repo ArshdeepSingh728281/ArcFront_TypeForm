@@ -24,7 +24,7 @@ The JSON shape is:
 Use exactly these type labels: Short text, Long text, Multiple choice, Dropdown,
 Email, Number, Yes/No, Rating. Rating uses 1-5 stars. Only Multiple choice and
 Dropdown need options, with 2-50 distinct nonempty strings. Theme must be
-Blue, Forest or Plum. Art is an optional flower illustration.
+Blue, Forest, Plum, Sand, Midnight, Rose, Lagoon, Sunrise or Aurora. Art is an optional flower illustration.
 For new forms use 4-7 relevant questions unless a different number is requested.
 Do not ask for contact details unless relevant. Use a short, specific thank-you.
 For edits return the full revised form. Preserve the existing question IDs,

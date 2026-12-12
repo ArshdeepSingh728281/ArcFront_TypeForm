@@ -33,6 +33,7 @@ export type Form = {
   title: string;
   questions: Question[];
   theme: string;
+  design?: import("./themes").Design | null;
   ending: string;
   count: number;
   rev: number;

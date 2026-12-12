@@ -1,4 +1,4 @@
-﻿const { chromium } = require("playwright"),
+const { chromium } = require("playwright"),
   { spawn } = require("node:child_process"),
   assert = require("node:assert/strict");
 const fs = require("node:fs"),
@@ -102,6 +102,11 @@ const server = spawn(
     await p.getByPlaceholder("New form title").fill("Test");
     await btn("Create form").click();
     await p.locator(".Workspace").waitFor({ state: "hidden" });
+    await btn("Design").click();
+    await p.getByRole("button", { name: /Aurora/ }).click();
+    await p.getByLabel("Font", { exact: true }).selectOption("Editorial");
+    await p.getByLabel("Gradient end hex").fill("#422288");
+    await btn("Apply design").click();
     await p.getByLabel("Question title").fill("Your name?");
     await p.getByRole("switch").click();
     await btn("Add content").click();
@@ -110,6 +115,14 @@ const server = spawn(
     await btn("Publish").click();
     const link = await p.locator(".Share input").inputValue();
     await p.goto(link);
+    const style = await p
+      .locator(".flow")
+      .evaluate((el) => [
+        getComputedStyle(el).backgroundImage,
+        getComputedStyle(el).fontFamily,
+      ]);
+    assert.match(style[0], /linear-gradient.*66, 34, 136/);
+    assert.match(style[1], /Georgia/);
     await p.setViewportSize({ width: 390, height: 844 });
     await btn("OK").click();
     await p.locator("p[role=alert]").waitFor();

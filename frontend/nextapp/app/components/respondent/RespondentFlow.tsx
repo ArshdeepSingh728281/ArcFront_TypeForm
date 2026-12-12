@@ -1,4 +1,5 @@
 import { Check, ChevronUp, ChevronDown, X } from "lucide-react";
+import { themeStyle } from "../../themes";
 import type { Form } from "../../model";
 import { QuestionCard } from "../questions/QuestionCard";
 import { useRespondent } from "./useRespondent";
@@ -28,7 +29,12 @@ export function RespondentFlow({
     index,
   );
   return (
-    <main ref={flowRef} className="flow" data-theme={form.theme}>
+    <main
+      ref={flowRef}
+      className="flow"
+      data-theme={form.theme}
+      style={themeStyle(form.theme, form.design)}
+    >
       <div className="progress">
         <div
           style={{

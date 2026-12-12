@@ -1,4 +1,4 @@
-import { X, Check } from "lucide-react";
+import { X } from "lucide-react";
 import type { Builder } from "../../hooks/useBuilder";
 import { useEntrance } from "../../hooks/useEntrance";
 import { Share } from "./Share";
@@ -6,10 +6,10 @@ import { FormAssistant } from "../ai/FormAssistant";
 import { Badge } from "../builder/Badge";
 import Results from "../results/Results";
 import { questionTypes, createQuestion, type QuestionType } from "../../model";
-const themes = ["Blue", "Forest", "Plum"];
+import { DesignPanel } from "./DesignPanel";
 const kinds = Object.keys(questionTypes) as QuestionType[];
 export function Dialog({ builder }: { builder: Builder }) {
-  const { form, modal, showDialog, insert, change, editor } = builder;
+  const { form, modal, showDialog, insert, editor } = builder;
   const { question, editQuestion } = editor;
   const popupRef = useEntrance<HTMLElement>("popup", modal);
   return (
@@ -62,18 +62,9 @@ export function Dialog({ builder }: { builder: Builder }) {
             ))}
           </div>
         )}
-        {modal === "Design" &&
-          themes.map((theme) => (
-            <button
-              key={theme}
-              className="theme"
-              data-theme={theme}
-              onClick={() => change({ theme })}
-            >
-              {theme}
-              {form?.theme === theme && <Check />}
-            </button>
-          ))}
+        {modal === "Design" && form && (
+          <DesignPanel form={form} builder={builder} />
+        )}
         {modal === "Share" && form && <Share builder={builder} form={form} />}
         {modal === "Edit with AI" && form && (
           <FormAssistant builder={builder} current={form} />

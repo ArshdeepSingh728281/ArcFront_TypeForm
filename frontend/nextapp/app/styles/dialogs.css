@@ -151,3 +151,144 @@ tr {
   z-index: 9;
   border-radius: 10px;
 }
+.designPanel {
+  display: grid;
+  gap: 16px;
+}
+.designSample {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 20px 24px;
+  border-radius: 14px;
+  gap: 12px;
+  position: sticky;
+  top: -26px;
+  z-index: 1;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.designSample strong {
+  grid-column: 1/-1;
+  font-size: 22px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.designSample span {
+  color: var(--accent);
+  border-bottom: 1px solid;
+  padding-bottom: 6px;
+}
+.designSample b {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--accent);
+  color: var(--button-text);
+  padding: 8px 12px;
+  border-radius: 7px;
+}
+.palettes,
+.designControls {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.palettes button {
+  box-shadow: inset 0 0 0 1px #0001;
+  justify-content: flex-start;
+  font-size: 13px;
+  gap: 6px;
+  padding: 11px;
+}
+.palettes button:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.palettes button[aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.palettes b {
+  font-size: 17px;
+  color: var(--accent);
+}
+.palettes svg {
+  margin-left: auto;
+}
+.designControls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  font-size: 13px;
+}
+.designControls select,
+.colorField > div {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 14px;
+  height: 40px;
+}
+.designPanel input {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.colorField input[type="color"] {
+  flex: none;
+  background: transparent;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+}
+.colorField input[type="color"]::-webkit-color-swatch {
+  border-radius: 5px;
+  border: 1px solid #0002;
+}
+.angle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.angle input {
+  accent-color: #282828;
+}
+.designActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.designActions button:last-child {
+  background: #222;
+  color: white;
+  padding: 11px 18px;
+}
+@media (max-width: 500px) {
+  .dialog.Design {
+    padding: 16px;
+  }
+  .designSample {
+    top: -16px;
+  }
+  .palettes button {
+    padding: 8px 4px;
+    font-size: 12px;
+    justify-content: center;
+  }
+  .palettes b {
+    display: none;
+  }
+  .palettes svg {
+    margin: 0;
+  }
+  .designControls select,
+  .colorField > div {
+    padding: 5px;
+  }
+}

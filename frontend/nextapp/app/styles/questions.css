@@ -1,18 +1,9 @@
 [data-theme] {
-  --accent: #315fce;
-  --ink: #202126;
-  background: white;
   color: var(--ink);
 }
-[data-theme="Forest"] {
-  background: #eef8f1;
-  --accent: #19684f;
-  --ink: #15382c;
-}
-[data-theme="Plum"] {
-  background: #faf2ff;
-  --accent: #76379e;
-  --ink: #492459;
+[data-theme] option {
+  background: white;
+  color: black;
 }
 article {
   display: flex;
@@ -115,7 +106,7 @@ kbd {
   min-width: 23px;
   text-align: center;
   font: 13px/22px Arial;
-  background: white;
+  background: transparent;
 }
 .choiceRow button {
   opacity: 0;

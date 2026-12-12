@@ -88,7 +88,11 @@ export function FormAssistant({
   async function accept() {
     if (!proposal || busy) return;
     if (current) {
-      builder.change(proposal);
+      builder.change({
+        ...proposal,
+        design:
+          proposal.theme === current.theme ? current.design : proposal.design,
+      });
       builder.pick(0);
       builder.showDialog("");
       builder.notify("AI changes applied to your draft");

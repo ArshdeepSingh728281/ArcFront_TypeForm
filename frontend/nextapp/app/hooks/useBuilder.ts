@@ -86,9 +86,9 @@ export function useBuilder() {
   }
 
   async function duplicate(source: Form) {
-    const { questions, theme, ending } = source;
+    const { questions, theme, design, ending } = source;
     const title = source.title.slice(0, 110) + " copy";
-    const definition = { title, questions, theme, ending };
+    const definition = { title, questions, theme, design, ending };
     try {
       const metadata = await formsApi.create(definition);
       setForms((current) => [...current, { ...definition, ...metadata }]);

@@ -24,7 +24,7 @@
 .primary,
 footer button {
   background: var(--accent);
-  color: white;
+  color: var(--button-text, white);
 }
 .primary {
   font-weight: bold;
