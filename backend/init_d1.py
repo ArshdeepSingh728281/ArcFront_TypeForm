@@ -5,12 +5,18 @@ import json
 import sqlite3
 from pathlib import Path
 
-from .database.d1 import D1
+# from .database.d1 import D1
+
+from database.d1 import D1
+from database.connection import create_sqlite_engine, initialize_sqlite
+from database.models import Base, SubmissionContext
+
+
 from sqlalchemy.dialects import sqlite
 from sqlalchemy.schema import CreateIndex, CreateTable
 
-from .database.connection import create_sqlite_engine, initialize_sqlite
-from .database.models import Base, SubmissionContext
+# from .database.connection import create_sqlite_engine, initialize_sqlite
+# from .database.models import Base, SubmissionContext
 
 WRITES = (Path(__file__).parent / "database/writes.sql").read_text("utf8")
 

@@ -16,4 +16,5 @@ if __name__ == "__main__":
         if not os.getenv(key):
             prompt = getpass if key.endswith("TOKEN") else input
             os.environ[key] = prompt(label + ": ").strip()
-    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000)
+    # uvicorn.run("backend.main:app", host="127.0.0.1", port=8000)
+    uvicorn.run("main:app", host="127.0.0.1", port=8000)
