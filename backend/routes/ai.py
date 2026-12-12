@@ -8,7 +8,8 @@ from pydantic import BaseModel, Field
 # from ..services.ai_limits import AILimiter
 # from ..services.insights import AnalyticsReport, summarize
 
-from schemas import Form
+from schemas import Form, SuggestedDesign
+from services.design import suggest_design
 from services.ai import generate_form
 from services.ai_limits import AILimiter
 from services.insights import AnalyticsReport, summarize
@@ -38,3 +39,15 @@ async def summary(report: AnalyticsReport, connection: Request):
     client = connection.client.host if connection.client else "unknown"
     with limiter.acquire(client):
         return {"summary": await summarize(report)}
+
+
+class DesignPrompt(BaseModel):
+    form: Form
+    prompt: str = Field(default="", max_length=500)
+
+
+@router.post("/design", response_model=SuggestedDesign)
+async def design(request: DesignPrompt, connection: Request):
+    client = connection.client.host if connection.client else "unknown"
+    with limiter.acquire(client):
+        return await suggest_design(request.form, request.prompt)

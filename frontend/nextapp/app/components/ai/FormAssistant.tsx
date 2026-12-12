@@ -88,11 +88,7 @@ export function FormAssistant({
   async function accept() {
     if (!proposal || busy) return;
     if (current) {
-      builder.change({
-        ...proposal,
-        design:
-          proposal.theme === current.theme ? current.design : proposal.design,
-      });
+      builder.change(proposal);
       builder.pick(0);
       builder.showDialog("");
       builder.notify("AI changes applied to your draft");
@@ -122,7 +118,7 @@ export function FormAssistant({
           disabled={busy}
           placeholder={
             current
-              ? "Add a rating question and make email optional…"
+              ? "Try a violet gradient with an elegant serif font, or add a rating question..."
               : "Describe your form, who it’s for, and what you’d like to ask…"
           }
           value={prompt}

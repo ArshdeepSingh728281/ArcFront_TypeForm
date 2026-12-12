@@ -33,13 +33,20 @@ const server = spawn(
     await p.request
       .get(home, { maxRetries: 2 })
       .catch(() => p.waitForTimeout(1500));
-    await p.emulateMedia({ colorScheme: "light" });
+    await p.emulateMedia({ colorScheme: "dark" });
     await p.goto(home);
+    assert.equal(await p.locator("html").getAttribute("data-mode"), "light");
     await btn("Switch to dark mode").click();
     await p.reload();
     await btn("Switch to light mode").waitFor();
     assert.equal(await p.locator("html").getAttribute("data-mode"), "dark");
     await p.locator(".Workspace").waitFor();
+    assert.equal(
+      await p
+        .locator(".Workspace")
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+      "rgb(0, 0, 0)",
+    );
     await p.locator("html.lenis").waitFor();
     await p.setViewportSize({ width: 1200, height: 460 });
     await p.mouse.move(50, 320);
@@ -109,7 +116,33 @@ const server = spawn(
     await p.locator(".Workspace").waitFor({ state: "hidden" });
     await btn("Switch to light mode").click();
     await btn("Switch to dark mode").click();
+    await p.route("**/api/ai/design", (route) =>
+      route.fulfill({
+        json: {
+          theme: "Rose",
+          design: {
+            font: "Literary",
+            background: "#fff0f3",
+            end: "#fff0f3",
+            accent: "#ae235c",
+            ink: "#48132b",
+            angle: 135,
+            gradient: true,
+          },
+        },
+      }),
+    );
     await btn("Design").click();
+    await btn("Design with AI").click();
+    await p.locator('.designSample[data-theme="Rose"]').waitFor();
+    await p.getByLabel("Gradient end hex").waitFor();
+    assert.equal(await btn("AI theme").getAttribute("aria-pressed"), "true");
+    assert.equal(await p.locator(".palettes [aria-pressed=true]").count(), 1);
+    assert.equal(
+      await p.getByLabel("Font", { exact: true }).inputValue(),
+      "Literary",
+    );
+    assert.equal(await p.locator(".paper").getAttribute("data-theme"), "Blue");
     await p.getByRole("button", { name: /Aurora/ }).click();
     await p.getByLabel("Font", { exact: true }).selectOption("Editorial");
     await p.getByLabel("Gradient end hex").fill("#422288");
@@ -119,6 +152,27 @@ const server = spawn(
     await btn("Add content").click();
     await btn("Email").click();
     await p.getByLabel("Question title").fill("Your email?");
+    await p.route("**/api/ai/generate", (route) => {
+      const { form } = route.request().postDataJSON();
+      assert.equal(form.design.font, "Editorial");
+      return route.fulfill({
+        json: {
+          ...form,
+          design: { ...form.design, font: "Mono", end: "#312264" },
+        },
+      });
+    });
+    await btn("Edit with AI").click();
+    await p
+      .locator(".aiDialog textarea")
+      .fill("Keep Aurora but use Mono and a darker gradient");
+    await btn("Suggest edits").click();
+    await btn("Apply changes").click();
+    await p.getByText("Saved", { exact: true }).waitFor();
+    await p.reload();
+    await btn("Design").click();
+    await p.locator('.aiPalette[aria-pressed="true"]').waitFor();
+    await btn("Cancel").click();
     await btn("Publish").click();
     const link = await p.locator(".Share input").inputValue();
     await p.goto(link);
@@ -129,8 +183,8 @@ const server = spawn(
         getComputedStyle(el).backgroundImage,
         getComputedStyle(el).fontFamily,
       ]);
-    assert.match(style[0], /linear-gradient.*66, 34, 136/);
-    assert.match(style[1], /Georgia/);
+    assert.match(style[0], /linear-gradient.*49, 34, 100/);
+    assert.match(style[1], /Consolas/);
     await p.setViewportSize({ width: 390, height: 844 });
     await btn("OK").click();
     await p.locator("p[role=alert]").waitFor();

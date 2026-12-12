@@ -10,6 +10,7 @@ export const fonts = {
 };
 
 export type Design = {
+  aiGenerated?: boolean;
   background: string;
   end: string;
   ink: string;
@@ -65,6 +66,36 @@ export function lowContrast(d: Design) {
       return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) < 4.5;
     }),
   );
+}
+
+// Move only the accent toward the question text until both endpoints pass.
+export function readableDesign({
+  theme,
+  design,
+}: {
+  theme: string;
+  design: Design;
+}): Design {
+  if (!lowContrast(design)) return design;
+  for (let step = 1; step <= 10; step++) {
+    const channels = [1, 3, 5].map((index) => {
+      const start = parseInt(design.accent.slice(index, index + 2), 16);
+      const end = parseInt(design.ink.slice(index, index + 2), 16);
+      return Math.round(start + ((end - start) * step) / 10)
+        .toString(16)
+        .padStart(2, "0");
+    });
+    const candidate = { ...design, accent: "#" + channels.join("") };
+    if (!lowContrast(candidate)) return candidate;
+  }
+  const preset = palettes[theme];
+  return {
+    ...preset,
+    aiGenerated: true,
+    gradient: true,
+    end: theme === "Midnight" ? "#33365a" : preset.end,
+    font: design.font,
+  };
 }
 
 export function themeStyle(

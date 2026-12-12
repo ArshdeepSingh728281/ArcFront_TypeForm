@@ -30,7 +30,9 @@ The frontend sends `POST /api/ai/generate` with a prompt and an optional form de
 
 NVIDIA processes the prompt and, for edits, the current form definition. Submitted responses are excluded. Avoid including private data in prompts or form text. Each generation uses your NVIDIA quota. Protect creator routes, including the AI endpoint, with authentication before public deployment.
 
-AI creation, regeneration and editing share a rolling 60-second allowance of five requests per client IP and twelve per server process, with three requests in flight at most. Change the defaults in `backend/services/ai_limits.py`. Blocked requests return HTTP 429 with a Retry-After delay in seconds. The interface counts down before allowing another attempt. Limits reset on restart and are independent across workers. Clients behind the same public IP share an allowance. When deploying behind a proxy, configure Uvicorn to trust forwarded client addresses only from that proxy.
+AI-generated forms and Design with AI always suggest a two-color gradient. You can switch to Solid manually. In Design, choose **Design with AI** to match the title and questions or enter a style request. Preview and adjust the suggestion before choosing **Apply design**. The `POST /api/ai/design` route accepts a form definition and optional prompt and returns a theme and design without saving changes.
+
+AI creation, design, regeneration and editing share a rolling 60-second allowance of five requests per client IP and twelve per server process, with three requests in flight at most. Change the defaults in `backend/services/ai_limits.py`. Blocked requests return HTTP 429 with a Retry-After delay in seconds. The interface counts down before allowing another attempt. Limits reset on restart and are independent across workers. Clients behind the same public IP share an allowance. When deploying behind a proxy, configure Uvicorn to trust forwarded client addresses only from that proxy.
 
 ## Results and analytics
 

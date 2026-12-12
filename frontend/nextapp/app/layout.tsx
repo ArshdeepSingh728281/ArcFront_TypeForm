@@ -16,8 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             if (new URLSearchParams(location.search).has("f")) return;
             let mode;
             try { mode = localStorage.getItem("arcform-mode"); } catch {}
-            document.documentElement.dataset.mode = mode === "dark" || mode === "light"
-              ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.mode = mode === "dark" ? "dark" : "light";
           })();
         `,
           }}

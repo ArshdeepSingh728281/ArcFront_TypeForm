@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Definition } from "../../api";
+import { themeStyle } from "../../themes";
 import { Badge } from "../builder/Badge";
 
 type Props = { form: Definition; current?: Definition; children: ReactNode };
@@ -11,9 +12,17 @@ export function Proposal({ form, current, children }: Props) {
     ) ?? [];
   return (
     <div className="proposal">
-      <strong>{form.title}</strong>
+      <strong
+        className="proposalDesign"
+        data-theme={form.theme}
+        style={themeStyle(form.theme, form.design)}
+      >
+        <span>Aa</span>
+        {form.title}
+      </strong>
       <small>
-        {form.questions.length} questions · {form.theme} theme
+        {form.questions.length} questions · {form.design?.aiGenerated ? "AI" : form.theme} theme
+        {form.design && " ? " + form.design.font}
       </small>
       <ol>
         {form.questions.map((question, index) => (

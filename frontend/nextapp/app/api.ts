@@ -1,4 +1,5 @@
 import type { Form, SaveAction, ResponseRow, Answers } from "./model";
+import { palettes, readableDesign, type Design } from "./themes";
 import type { AnalyticsReport } from "./components/results/metrics";
 
 function apiOrigin() {
@@ -12,7 +13,10 @@ function apiOrigin() {
 
 type Version = Pick<Form, "rev" | "published">;
 type CreatedForm = Version & Pick<Form, "id" | "count">;
-export type Definition = Pick<Form, "title" | "questions" | "theme" | "design" | "ending">;
+export type Definition = Pick<
+  Form,
+  "title" | "questions" | "theme" | "design" | "ending"
+>;
 
 export class RateLimitError extends Error {
   constructor(
@@ -56,17 +60,53 @@ export type Summary = {
   next_step: string;
 };
 
+type Suggestion = { theme: string; design: Design };
+
 export const formsApi = {
+  async design(form: Form, prompt: string) {
+    const result = await request<Suggestion>("ai/design", "POST", {
+      form: { title: form.title, questions: form.questions },
+      prompt,
+    });
+    return {
+      theme: result.theme,
+      design: { ...readableDesign(result), aiGenerated: true },
+    };
+  },
   summarize: (report: AnalyticsReport) =>
     request<{ summary: Summary }>("ai/summary", "POST", report),
-  generate: (prompt: string, current?: Form) => {
+  generate: async (prompt: string, current?: Form) => {
     const form = current && {
       title: current.title,
       questions: current.questions,
       theme: current.theme,
+      design: current.design ?? palettes[current.theme],
       ending: current.ending,
     };
-    return request<Definition>("ai/generate", "POST", { prompt, form });
+    const proposal = await request<Definition>("ai/generate", "POST", {
+      prompt,
+      form,
+    });
+    const proposed = proposal.design;
+    const unchanged =
+      form &&
+      proposed &&
+      form.theme === proposal.theme &&
+      (Object.keys(proposed) as (keyof Design)[]).every(
+        (key) => key === "aiGenerated" || proposed[key] === form.design[key],
+      );
+    if (current && unchanged) {
+      proposal.design = current.design;
+    } else if (proposal.design) {
+      proposal.design = {
+        ...readableDesign({
+          theme: proposal.theme,
+          design: proposal.design,
+        }),
+        aiGenerated: true,
+      };
+    }
+    return proposal;
   },
   list: () => request<Form[]>("forms"),
   create: (form: Definition) => request<CreatedForm>("forms", "POST", form),

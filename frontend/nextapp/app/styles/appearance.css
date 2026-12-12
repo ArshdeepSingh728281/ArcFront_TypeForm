@@ -44,16 +44,16 @@
 }
 [data-mode="dark"] {
   color-scheme: dark;
-  --page: #141419;
-  --panel: #1f1f26;
-  --raised: #2c2c36;
-  --text: #f3f2f7;
-  --purple: #ccb6ff;
+  --page: #000000;
+  --panel: #171717;
+  --raised: #272727;
+  --text: #f7f7f7;
+  --purple: #ffbfa5;
   background: var(--page);
 }
 [data-mode="dark"] body {
-  --line: #40404a;
-  --muted: #b6b6c4;
+  --line: #383838;
+  --muted: #bbbbbb;
   color: var(--text);
 }
 [data-mode="dark"] [data-theme] {
@@ -89,13 +89,33 @@
   filter: invert(1);
 }
 [data-mode="dark"] .avatar {
-  color: #342951;
+  color: #402314;
 }
 [data-mode="dark"] .hero {
   background:
-    radial-gradient(ellipse at 2% 95%, #263f65, transparent 55%),
-    radial-gradient(ellipse at 96% 10%, #593443, transparent 54%),
-    linear-gradient(125deg, #352957, #292138);
+    radial-gradient(ellipse at 0% 105%, #994328, transparent 53%),
+    radial-gradient(ellipse at 100% 0%, #783341, transparent 54%),
+    linear-gradient(125deg, #271819, #121212 54%, #2d1914);
+  box-shadow: inset 0 0 0 1px #ffffff14;
+}
+[data-mode="dark"] .hero .promptBox {
+  background: #101010ed;
+  border-color: #ffffff30;
+  box-shadow: 0 8px 24px #0003;
+}
+[data-mode="dark"] .hero .examples button {
+  border-color: #ffffff26;
+  background: #0005;
+}
+[data-mode="dark"] .hero .examples button:hover {
+  background: #ffffff14;
+}
+[data-mode="dark"] .avatar {
+  background: #ffd6c3;
+}
+[data-mode="dark"] .designAssistant button {
+  color: #23150f;
+  background: linear-gradient(115deg, #ffd2a6, #ffa796);
 }
 [data-mode="dark"]
   :is(
@@ -165,12 +185,12 @@
   color: var(--purple);
 }
 [data-mode="dark"] :is(.dark, .generate, .designActions button:last-child) {
-  background: #f3efff;
-  color: #211b30;
+  background: #f5f5f5;
+  color: #141414;
 }
 [data-mode="dark"] .generate:disabled {
-  background: #393642;
-  color: #bdb5ca;
+  background: #303030;
+  color: #bdbdbd;
 }
 [data-mode="dark"]
   :is(
@@ -178,8 +198,8 @@
     .generate:hover:not(:disabled),
     .designActions button:last-child:hover
   ) {
-  background: #d8c6ff;
-  color: #211b30;
+  background: #e1e1e1;
+  color: #141414;
 }
 [data-mode="dark"]
   :is(
@@ -197,13 +217,13 @@
   background-color: #ffffff14;
 }
 [data-mode="dark"] .shade {
-  background: #050509a6;
+  background: #000000aa;
 }
 [data-mode="dark"] .toggle {
-  background: #656574;
+  background: #585858;
 }
 [data-mode="dark"] .toggle.yes {
-  background: #9360ed;
+  background: #d66b44;
 }
 [data-mode="dark"]
   :is(.red, .assistant [role="alert"], .deleteForm [role="alert"]) {
@@ -218,19 +238,19 @@
 }
 [data-mode="dark"]
   :is(.formIcon, .kpis > div:first-child, .responseId, .insightButton) {
-  background: #392e54;
+  background: #382721;
   color: var(--purple);
 }
 [data-mode="dark"] .Results tbody tr:hover {
-  background: #30293e;
+  background: #242424;
 }
 [data-mode="dark"] .dayBucket .filled {
-  background: #a184ee;
+  background: #e79071;
 }
 [data-mode="dark"] .insightPanel {
-  background: linear-gradient(120deg, #302740, #222635);
-  border-color: #514368;
+  background: linear-gradient(120deg, #2e201e, #151515);
+  border-color: #493730;
 }
 [data-mode="dark"] .stat {
-  background-image: linear-gradient(#344367, #344367);
+  background-image: linear-gradient(#50382e, #50382e);
 }
